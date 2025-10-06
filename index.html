@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Criação de Apps por Felipenor</title>
+  <meta name="description" content="Desenvolvimento de apps sob medida — Pacotes acessíveis, design moderno e suporte contínuo. Pague com PayPal." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --glass: rgba(255,255,255,0.06);
+      --accent1: #00d1ff;
+      --accent2: #ff4d6d;
+      --accent3: #9b6bff;
+      --muted: #9aa4b2;
+      --card-bg: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(0,209,255,0.06), transparent), radial-gradient(800px 400px at 90% 90%, rgba(155,107,255,0.04), transparent), var(--bg); color:#e6eef6}
+    a{color:var(--accent1);text-decoration:none}
+    .container{max-width:1000px;margin:40px auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--accent1);}
+    h1{margin:0;font-size:20px}
+    .sub{color:var(--muted);font-size:13px}
+
+    .hero{margin-top:28px}
+    .card{background:var(--card-bg);border-radius:14px;padding:20px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);margin-bottom:22px}
+    .hero h2{font-size:28px;margin:6px 0 12px}
+    .hero p{color:var(--muted);line-height:1.6;margin-bottom:16px}
+
+    .btn{padding:12px 16px;border-radius:10px;font-weight:600;border:0;cursor:pointer;transition:all 0.3s}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent3));color:#041025}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,209,255,0.3)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent1)}
+    .btn-ghost:hover{background:rgba(0,209,255,0.1)}
+
+    .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .pkg{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .pkg h3{margin:0 0 8px;font-size:20px}
+    .price{font-size:28px;font-weight:800;margin:8px 0}
+    .muted{color:var(--muted);font-size:14px}
+    ul{padding-left:18px;color:var(--muted);margin:10px 0;font-size:14px}
+    ul li{margin-bottom:6px}
+
+    .form-section{margin-top:32px}
+    .form-section h2{font-size:24px;margin-bottom:16px}
+    .form-group{margin-bottom:20px}
+    .form-group label{display:block;margin-bottom:8px;font-weight:500;color:#e6eef6}
+    .form-group input,
+    .form-group textarea,
+    .form-group select{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.06);
+      color:#e6eef6;
+      font-family:inherit;
+      font-size:15px;
+      transition:all 0.3s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus{
+      outline:none;
+      border-color:var(--accent1);
+      background:rgba(255,255,255,0.05);
+    }
+    .form-group textarea{resize:vertical;min-height:120px}
+    .form-group input::placeholder,
+    .form-group textarea::placeholder{color:var(--muted)}
+
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+    .checkbox-group{display:flex;flex-direction:column;gap:10px}
+    .checkbox-item{display:flex;align-items:center;gap:10px}
+    .checkbox-item input[type="checkbox"]{width:auto;margin:0}
+
+    .submit-btn{width:100%;padding:16px;font-size:16px;margin-top:10px}
+
+    .admob-section{display:none;margin-top:20px;padding:20px;background:rgba(0,209,255,0.05);border-radius:10px;border:1px solid rgba(0,209,255,0.15)}
+    .admob-section.show{display:block}
+    .admob-section h4{margin:0 0 16px;color:var(--accent1);font-size:16px}
+    .admob-help{color:var(--muted);font-size:13px;margin-bottom:12px;line-height:1.5}
+    .admob-help a{text-decoration:underline}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+
+    @media(max-width:880px){
+      .packages{grid-template-columns:1fr;}
+      .form-grid{grid-template-columns:1fr;}
+      header{justify-content:center;text-align:center}
+      .brand{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimcI6noK5T8fmHNj3vHVltdG_Do9q-jIJJIFG4GWVpHEgn-W99pkwpkkgzYjVzV-r2173_JwCAXH4yfe_c5-tnERreWNLf0A8SAbQxO45m8TiG1T0gWEvhatt3w1bCeTRuqg_WggHC_bdHGwEt4YU0h5w6AMsBAbvBcZfufzOxax4Iuh772pIyGWDFBQaE/s320/felipenor-profile.png" alt="Avatar do Felipenor"></div>
+        <div>
+          <h1>Criação de Apps</h1>
+          <div class="sub">Desenvolvedor Flutter: Felipenor • Receba seu app com design moderno e suporte</div>
+        </div>
+      </div>
+      <div>
+        <a class="btn btn-ghost" href="https://linkr.bio/felipenor" target="_blank">Meus links</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h2>Quer tirar sua ideia do papel? Eu crio um app pra você.</h2>
+        <p>Desenvolvo aplicativos móveis <strong>Android</strong> com foco em entrega rápida, design atraente e integração com pagamentos. Você escolhe o pacote e paga com PayPal ou via pix — prático e seguro. <strong>Ao contratar qualquer pacote, você também recebe um site/landing page personalizado para que seus usuários possam baixar o seu app.</strong> Todos os apps que lidam com perfis ou redes sociais incluem um <strong>painel administrativo seguro</strong> com login e senha criptografados, garantindo que ninguém consiga acessá-los mesmo que encontre os arquivos do app. <strong>Todos os planos podem incluir anúncios via AdMob usando a conta do usuário, basta enviar o código ID do aplicativo e dos blocos de anúncios.</strong></p>
+
+        <p style="color:#ff4d6d;font-size:15px;margin-bottom:12px"><strong>Observação:</strong> Eu tive que por uma taxa de 5% sobre o valor total. Os valores via PayPal já incluem a taxa de 5% da plataforma.</p>
+
+        <div class="packages">
+          <div class="pkg">
+            <h3>Básico</h3>
+            <div class="muted">Rápido, ideal para MVPs</div>
+            <div class="price">R$ 1.575</div>
+            <ul>
+              <li>Painel administrativo básico</li>
+              <li>Login e senha criptografados — credenciais protegidas mesmo se alguém acessar os arquivos do app</li>
+               <li>Design simples e responsivo</li>
+              <li>Landing page para download do app</li>
+              <li>Páginas informativas (até 5)</li>
+              <li>Opção de anúncios via AdMob com ID do usuário</li>
+            </ul>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+              <input type="hidden" name="cmd" value="_xclick">
+              <input type="hidden" name="business" value="felipeczs41@gmail.com">
+              <input type="hidden" name="item_name" value="Pacote Basico">
+              <input type="hidden" name="amount" value="1575.00">
+              <input type="hidden" name="currency_code" value="BRL">
+              <button class="btn btn-primary" type="submit">Pagar R$ 1.575 (PayPal)</button>
+            </form>
+          </div>
+
+          <div class="pkg">
+            <h3>Intermediário</h3>
+            <div class="muted">Painel administrativo seguro</div>
+            <div class="price">R$ 5.250</div>
+            <ul>
+              <li>Painel administrativo</li>
+              <li>Login e senha criptografados — credenciais protegidas mesmo se alguém acessar os arquivos do app</li>
+              <li>Opção de anúncios via AdMob com ID do usuário</li>
+              <li>Site/landing page para download do app</li>
+              <li>Integração com 1 serviço (ex: pagamentos, mapas)</li>
+            </ul>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+              <input type="hidden" name="cmd" value="_xclick">
+              <input type="hidden" name="business" value="felipeczs41@gmail.com">
+              <input type="hidden" name="item_name" value="Pacote Intermediario">
+              <input type="hidden" name="amount" value="5250.00">
+              <input type="hidden" name="currency_code" value="BRL">
+              <button class="btn btn-primary" type="submit">Pagar R$ 5.250 (PayPal)</button>
+            </form>
+          </div>
+
+          <div class="pkg">
+            <h3>Premium</h3>
+            <div class="muted">App completo, personalizado e suporte</div>
+            <div class="price">R$ 12.600</div>
+            <ul>
+              <li>Sistema completo (rede social / marketplace)</li>
+              <li>Login e senha criptografados — credenciais protegidas mesmo se alguém acessar os arquivos do app</li>
+              <li>Painel administrativo avançado</li>
+              <li>Design avançado + animações</li>
+              <li>Manutenção 3 meses inclusa</li>
+              <li>Site/landing page personalizado para download do app</li>
+              <li>Opção de anúncios via AdMob com ID do usuário</li>
+            </ul>
+            <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+              <input type="hidden" name="cmd" value="_xclick">
+              <input type="hidden" name="business" value="felipeczs41@gmail.com">
+              <input type="hidden" name="item_name" value="Pacote Premium">
+              <input type="hidden" name="amount" value="12600.00">
+              <input type="hidden" name="currency_code" value="BRL">
+              <button class="btn btn-primary" type="submit">Pagar R$ 12.600 (PayPal)</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="card form-section">
+        <h2>Solicite seu App Personalizado</h2>
+        <p>Preencha o formulário abaixo com os detalhes do seu projeto. Responderei em breve com uma proposta personalizada.</p>
+        <p style="background:rgba(0,255,140,0.13);color:#00e676;font-size:15px;margin-bottom:12px;padding:10px 14px;border-radius:8px;">
+          <strong>Pagamento:</strong> Você pode pagar via <strong>PayPal</strong> (botão nos planos acima) ou via <strong>Pix</strong> usando o link 
+          <a href="https://livepix.gg/felipenor" target="_blank" style="color:#009e60;text-decoration:underline;">https://livepix.gg/felipenor</a>. 
+          No Pix, digite exatamente o valor do plano escolhido.<br>
+          <span style="color:#ff4d6d;"><strong>Importante:</strong> Após o pagamento, envie o link do print do comprovante (ex: Imgur, Google Drive, etc) no campo abaixo.</span>
+        </p>
+        <form action="https://formspree.io/f/mvgwqzpq" method="POST">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nome">Nome Completo *</label>
+              <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required placeholder="seu@email.com">
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="telefone">Telefone / WhatsApp</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="+55 (11) 99999-9999">
+            </div>
+
+            <div class="form-group">
+              <label for="pacote">Pacote Desejado *</label>
+              <select id="pacote" name="pacote" required>
+                <option value="">Selecione um pacote</option>
+                <option value="basico">Básico - R$ 1.500</option>
+                <option value="intermediario">Intermediário - R$ 5.000</option>
+                <option value="premium">Premium - R$ 12.000</option>
+                <option value="personalizado">Personalizado (cotação)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="nome-app">Nome do Aplicativo *</label>
+            <input type="text" id="nome-app" name="nome-app" required placeholder="Como seu app se chamará?">
+          </div>
+
+          <div class="form-group">
+            <label for="tipo-app">Tipo de Aplicativo *</label>
+            <select id="tipo-app" name="tipo-app" required>
+              <option value="">Selecione o tipo</option>
+              <option value="ecommerce">E-commerce / Loja Online</option>
+              <option value="rede-social">Rede Social</option>
+              <option value="marketplace">Marketplace</option>
+              <option value="delivery">Delivery / Pedidos</option>
+              <option value="financeiro">Financeiro / Pagamentos</option>
+              <option value="educacional">Educacional / Cursos</option>
+              <option value="saude">Saúde / Fitness</option>
+              <option value="entretenimento">Entretenimento / Streaming</option>
+              <option value="produtividade">Produtividade / Organização</option>
+              <option value="portfolio">Portfólio / Catálogo</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="descricao">Descrição do Projeto *</label>
+            <textarea id="descricao" name="descricao" required placeholder="Descreva sua ideia: qual problema resolve, quem são os usuários, principais funcionalidades..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="funcionalidades">Principais Funcionalidades *</label>
+            <textarea id="funcionalidades" name="funcionalidades" required placeholder="Liste as funcionalidades essenciais do seu app (ex: login, cadastro de produtos, sistema de pagamento, chat, etc.)"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Plataformas Desejadas *</label>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="android" name="plataformas[]" value="android" checked disabled>
+                <label for="android">Android</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Recursos Adicionais</label>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="autenticacao" name="recursos[]" value="autenticacao">
+                <label for="autenticacao">Sistema de autenticação (login/registro)</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="pagamentos" name="recursos[]" value="pagamentos">
+                <label for="pagamentos">Integração com pagamentos</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="admob" name="recursos[]" value="admob">
+                <label for="admob">Anúncios AdMob</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="painel-admin" name="recursos[]" value="painel-admin">
+                <label for="painel-admin">Painel administrativo</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="notificacoes" name="recursos[]" value="notificacoes">
+                <label for="notificacoes">Notificações push</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="chat" name="recursos[]" value="chat">
+                <label for="chat">Sistema de chat/mensagens</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="mapas" name="recursos[]" value="mapas">
+                <label for="mapas">Integração com mapas/localização</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="api-terceiros" name="recursos[]" value="api-terceiros">
+                <label for="api-terceiros">Integração com APIs de terceiros</label>
+              </div>
+            </div>
+          </div>
+
+          <div id="admob-section" class="admob-section">
+            <h4>Configuração do AdMob</h4>
+            <div class="admob-help">
+              Para monetizar seu app com anúncios, você precisa criar uma conta no <a href="https://admob.google.com/" target="_blank">Google AdMob</a> e configurar os blocos de anúncios. Após criar, informe os IDs abaixo:
+            </div>
+
+            <div class="form-group">
+              <label for="admob-app-id">ID do Aplicativo AdMob *</label>
+              <input type="text" id="admob-app-id" name="admob-app-id" placeholder="ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX">
+            </div>
+
+            <div class="form-group">
+              <label for="admob-banner-id">ID do Bloco de Anúncio Banner</label>
+              <input type="text" id="admob-banner-id" name="admob-banner-id" placeholder="ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX">
+            </div>
+
+            <div class="form-group">
+              <label for="admob-interstitial-id">ID do Bloco de Anúncio Intersticial</label>
+              <input type="text" id="admob-interstitial-id" name="admob-interstitial-id" placeholder="ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX">
+            </div>
+
+            <div class="form-group">
+              <label for="admob-rewarded-id">ID do Bloco de Anúncio Recompensado</label>
+              <input type="text" id="admob-rewarded-id" name="admob-rewarded-id" placeholder="ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cores-preferidas">Cores / Estilo Visual</label>
+            <input type="text" id="cores-preferidas" name="cores-preferidas" placeholder="Ex: azul e branco, moderno e minimalista">
+          </div>
+
+          <div class="form-group">
+            <label for="referencias">Referências / Apps Inspiradores</label>
+            <textarea id="referencias" name="referencias" placeholder="Liste apps ou sites que você gosta e gostaria de usar como referência"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="prazo">Prazo Esperado</label>
+            <select id="prazo" name="prazo">
+              <option value="">Selecione um prazo</option>
+              <option value="urgente">Urgente (1-2 semanas)</option>
+              <option value="1-mes">1 mês</option>
+              <option value="2-meses">2 meses</option>
+              <option value="3-meses">3 meses ou mais</option>
+              <option value="flexivel">Flexível</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="orcamento">Orçamento Disponível</label>
+            <input type="text" id="orcamento" name="orcamento" placeholder="R$ 0.00 ou 'a combinar'">
+          </div>
+
+          <div class="form-group">
+            <label for="observacoes">Observações Adicionais</label>
+            <textarea id="observacoes" name="observacoes" placeholder="Alguma informação adicional que considere importante"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="comprovante">Link do print do comprovante de pagamento *</label>
+            <input
+              type="url"
+              id="comprovante"
+              name="comprovante"
+              required
+              placeholder="Cole aqui o link do print do comprovante (ex: https://imgur.com/..., Google Drive, etc)">
+            <small style="color:var(--muted);font-size:13px;">
+              Faça upload do print do comprovante em um site como <a href="https://imgur.com/upload" target="_blank">Imgur</a>, Google Drive, Dropbox, etc, e cole o link aqui.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="referencia">
+              Quem indicou você para comprar um app feito por mim? *
+            </label>
+            <select
+              id="referencia"
+              name="referencia"
+              required
+              onchange="document.getElementById('referencia-outro').style.display = this.value === 'outro' ? 'block' : 'none';"
+              style="padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:#e6eef6;font-family:inherit;font-size:15px;width:100%;margin-bottom:0;"
+            >
+              <option value="">Selecione quem indicou</option>
+              <option value="Felipenor">Felipenor (100% do valor fica com Felipenor)</option>
+              <option value="Waferkon">Waferkon (ganha R$ 50 por venda)</option>
+              <option value="Ramono">Ramono (ganha R$ 50 por venda)</option>
+              <option value="Extreme_SL">Extreme_SL (ganha R$ 50 por venda)</option>
+              <option value="cat1hh">cat1hh (ganha R$ 50 por venda)</option>
+              <option value="outro">Outro (digite o nome abaixo)</option>
+            </select>
+            <input
+              type="text"
+              id="referencia-outro"
+              name="referenciaOutro"
+              placeholder="Digite o nome de quem indicou"
+              style="display:none;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:#e6eef6;font-family:inherit;font-size:15px;width:100%;margin-top:10px;"
+            />
+            <small style="color:var(--muted);font-size:13px;">
+              Se você selecionar Waferkon, Ramono, Extreme_SL, cat1hh ou Outro, a pessoa indicada ganhará R$ 50 por cada venda.
+            </small>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">Enviar Solicitação</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2025 Criado por • <a href="https://linkr.bio/felipenor" target="_blank">Felipenor</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const admobCheckbox = document.getElementById('admob');
+    const admobSection = document.getElementById('admob-section');
+    const admobAppIdInput = document.getElementById('admob-app-id');
+
+    admobCheckbox.addEventListener('change', function() {
+      if (this.checked) {
+        admobSection.classList.add('show');
+        admobAppIdInput.setAttribute('required', 'required');
+      } else {
+        admobSection.classList.remove('show');
+        admobAppIdInput.removeAttribute('required');
+      }
+    });
+
+    // Referência dinâmica
+    const referenciaSelect = document.getElementById('referencia');
+    const referenciaOutro = document.getElementById('referencia-outro');
+
+    referenciaSelect.addEventListener('change', function() {
+      if (this.value === 'outro') {
+        referenciaOutro.style.display = 'block';
+        referenciaOutro.setAttribute('required', 'required');
+      } else {
+        referenciaOutro.style.display = 'none';
+        referenciaOutro.removeAttribute('required');
+      }
+    });
+  </script>
+</body>
+</html>
